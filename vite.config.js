@@ -150,6 +150,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: false,
+    sourcemap: true,
     assetsInlineLimit: 2048,
     rollupOptions: {
       input: Object.fromEntries(PAGES.map((p) => [p.replace(/\/?index\.html$/, '').replace(/\//g, '-') || 'index', resolve(__dirname, p)])),

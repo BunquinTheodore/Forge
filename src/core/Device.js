@@ -48,7 +48,15 @@ export class Device {
   static #hasWebGL() {
     try {
       const c = document.createElement('canvas');
-      return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
+      // With no usable GPU the browser draws WebGL on the processor, which freezes the page for
+      // seconds: those devices get the CSS fallbacks instead.
+      const options = { failIfMajorPerformanceCaveat: true };
+      const gl = c.getContext('webgl2', options) || c.getContext('webgl', options);
+      if (!gl) return false;
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return !/swiftshader|llvmpipe|software|basic render/i.test(name);
     } catch {
       return false;
     }

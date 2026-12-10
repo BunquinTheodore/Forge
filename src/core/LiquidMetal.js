@@ -84,8 +84,8 @@ function paint(item, source) {
   const { el, canvas, ctx } = item;
   if (canvas.parentNode !== el) el.prepend(canvas); // a form may rewrite the button's label
   const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-  const w = Math.round(el.offsetWidth * dpr);
-  const h = Math.round(el.offsetHeight * dpr);
+  const w = Math.round(item.width * dpr);
+  const h = Math.round(item.height * dpr);
   if (!w || !h) return;
   // a disabled button holds still
   if (el.disabled && canvas.width === w && canvas.height === h) return;
@@ -123,13 +123,13 @@ export function liquidMetal(device) {
     canvas.className = 'liquid-rim';
     canvas.setAttribute('aria-hidden', 'true');
     const rim = el.matches(ICONS) ? ICON_RIM : RIM;
-    return [el, { el, canvas, ctx: canvas.getContext('2d'), offset: i * 67, rim }];
+    return [el, { el, canvas, ctx: canvas.getContext('2d'), offset: i * 67, rim, width: 0, height: 0 }];
   }));
 
   let frame = 0;
   let last = 0;
   const render = (now) => {
-    source.draw(reducedMotion ? 4 : (now / 1000) % LOOP_SECONDS);
+    source.draw(moving ? (now / 1000) % LOOP_SECONDS : 4);
     visible.forEach((item) => paint(item, source.canvas));
   };
   const loop = (now) => {
@@ -140,12 +140,25 @@ export function liquidMetal(device) {
       last = now;
       render(now);
     }
-    if (!reducedMotion) frame = requestAnimationFrame(loop);
+    if (moving) frame = requestAnimationFrame(loop);
   };
   const wake = () => { if (!frame) frame = requestAnimationFrame(loop); };
   // repaint after a resize or a rewritten label, which matters when nothing is animating
   const repaint = () => { last = 0; wake(); };
-  const resized = new ResizeObserver(repaint);
+  const resized = new ResizeObserver((entries) => {
+    for (const { target, borderBoxSize } of entries) {
+      const item = items.get(target);
+      item.width = borderBoxSize[0].inlineSize;
+      item.height = borderBoxSize[0].blockSize;
+    }
+    repaint();
+  });
+  // Hold still until the visitor does something, so the animation costs nothing while the page loads.
+  let moving = false;
+  const start = () => { moving = !reducedMotion; repaint(); };
+  for (const type of ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll']) {
+    window.addEventListener(type, start, { once: true, passive: true });
+  }
   const rewritten = new MutationObserver(repaint);
 
   const io = new IntersectionObserver((entries) => {

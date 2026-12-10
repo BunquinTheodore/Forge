@@ -20,6 +20,8 @@
   <meta property="og:site_name" content="FORGE PH" />
   <meta property="og:url" content="https://www.forgeph.org/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- phones show the still ribbon as their largest picture: fetch it early -->
+  <link rel="preload" as="image" href="/img/ribbon-1280.webp" type="image/webp" fetchpriority="high" media="(pointer: coarse), (max-width: 699px)" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
