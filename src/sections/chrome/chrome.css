@@ -74,21 +74,6 @@ html.tier-low .chrome .chrome__ambient { display: block; }
   align-self: flex-start; margin-top: 0.7em; font-family: var(--font-sans); font-weight: 800; font-style: italic;
   font-size: 0.68rem; letter-spacing: 0.02em; color: var(--ember);
 }
-/* ICCPI mark: the official colour logo on its own white tile (the image carries the white margin), with a thin divider before it */
-.chrome .chrome__iccpi {
-  display: block; flex: 0 0 auto; height: clamp(46px, 2.7vw + 27px, 68px); aspect-ratio: 546 / 586;
-  margin-left: clamp(2px, 0.6vw, 10px); padding-left: clamp(10px, 1.4vw, 22px); box-sizing: content-box;
-  background: linear-gradient(var(--chrome-line), var(--chrome-line)) left center / 1px 62% no-repeat;
-  position: relative;
-}
-.chrome .chrome__iccpi::after {
-  content: ''; position: absolute; inset: 0 0 0 auto; width: calc(100% - clamp(10px, 1.4vw, 22px));
-  background: url('/img/iccpi-color-compact.webp') center / contain no-repeat; border-radius: var(--radius-sm);
-  transition: box-shadow 0.4s var(--ease-out);
-}
-/* Over a cream section the white tile gets the same hairline as the divider, so its edge stays visible */
-.chrome.is-paper-top .chrome__iccpi::after { box-shadow: 0 0 0 1px var(--chrome-line); }
-@media (max-width: 399px) { .chrome .chrome__iccpi { height: 42px; } }
 .chrome .chrome__actions { margin-left: auto; display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); }
 .chrome .chrome__cta {
   display: none; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
@@ -126,7 +111,6 @@ html.tier-low .chrome .chrome__ambient { display: block; }
 /* Very wide screens: scale the header controls so they do not read as tiny. */
 @media (min-width: 1800px) {
   .chrome .chrome__bar { --fs-micro: clamp(0.75rem, 0.4rem + 0.32vw, 0.95rem); }
-  .chrome .chrome__iccpi { height: clamp(68px, 1.8rem + 1.6vw, 72px); }
   .chrome .chrome__cta { min-height: clamp(44px, 1.6rem + 0.9vw, 56px); padding: 0 clamp(18px, 0.6rem + 0.6vw, 26px); }
   .chrome .chrome__toggle-icon { width: clamp(40px, 1.4rem + 1vw, 52px); height: clamp(40px, 1.4rem + 1vw, 52px); }
   .chrome .chrome__toggle-icon i { left: 30%; right: 30%; }

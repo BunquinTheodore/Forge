@@ -49,9 +49,9 @@ export default class FooterSection extends BaseSection {
 
   #wipeFacts() {
     gsap.fromTo(this.$$('.footer__fact, .footer__tag .line > span'), {
-      clipPath: 'inset(0% 100% 0% 0%)',
+      clipPath: 'inset(-30% 100% -30% 0%)',
     }, {
-      clipPath: 'inset(0% 0% 0% 0%)',
+      clipPath: 'inset(-30% 0% -30% 0%)',
       duration: 1.1,
       ease: 'expo.out',
       stagger: 0.08,

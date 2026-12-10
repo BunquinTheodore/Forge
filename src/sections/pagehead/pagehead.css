@@ -16,3 +16,6 @@
 }
 .sec--pagehead .pagehead__facts li + li::before { content: ''; display: inline-block; width: 1px; height: 0.95em; margin: 0 1.1em; vertical-align: -0.12em; background: var(--line-strong); }
 .sec--pagehead .pagehead__ctas { margin-top: clamp(24px, 3.4vw, 40px); display: flex; flex-wrap: wrap; gap: 12px; }
+/* heading and lead each on a single line, where the screen is wide enough to read them */
+.pagehead--oneline.sec--pagehead .pagehead__title .line { display: inline-block; vertical-align: bottom; }
+@media (min-width: 720px) { .pagehead--oneline.sec--pagehead .pagehead__lead { max-width: none; white-space: nowrap; font-size: min(var(--fs-lead), 2.3vw); } }

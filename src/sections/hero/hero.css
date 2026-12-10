@@ -45,10 +45,11 @@
   padding-bottom: clamp(28px, 5svh, 56px);
 }
 
-.sec--hero .hero__top { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2svh, 20px); width: 100%; }
+.sec--hero .hero__top { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: clamp(10px, 1.4vw, 18px); width: 100%; }
 
 /* Countdown */
 .sec--hero .hero__countdown {
+  justify-content: center;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   padding: 12px clamp(14px, 2vw, 24px) 10px; border: 1px solid var(--line-strong); border-radius: 2px;
   background: rgba(8, 11, 14, 0.55);
@@ -168,6 +169,11 @@
   .sec--hero .hero__fallback { left: -14vw; width: 125vw; }
 }
 
+/* From tablet up the full name sits on one line */
+@media (min-width: 720px) {
+  .sec--hero .hero__sub { white-space: nowrap; font-size: min(2.3vw, 2.05rem); }
+}
+
 /* Sticky stage gives the GL ribbon scroll room to twist and unravel */
 @media (min-width: 720px) {
   .sec--hero .hero__strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding: 12px 22px; }
@@ -185,19 +191,17 @@
    event facts docked along the bottom, ribbon flowing behind from the right */
 @media (min-width: 960px) and (min-aspect-ratio: 1/1) and (min-height: 620px) {
   .sec--hero .hero__grid {
-    align-items: flex-start; text-align: left; justify-content: flex-start;
+    align-items: flex-start; text-align: left; justify-content: center;
     gap: 0; height: 100svh;
     padding-top: clamp(88px, 12svh, 140px); padding-bottom: clamp(20px, 3.5svh, 44px);
   }
-  .sec--hero .hero__top { flex-direction: row; align-items: stretch; justify-content: space-between; gap: clamp(16px, 2.4vw, 40px); }
+  .sec--hero .hero__top { justify-content: flex-start; margin-top: clamp(12px, 2.2svh, 24px); }
   .sec--hero .hero__countdown { align-items: flex-start; justify-content: center; }
-  .sec--hero .hero__sponsors { grid-template-columns: auto; width: auto; justify-items: stretch; gap: 8px; }
-  .sec--hero .hero__sp { padding: 8px 12px; }
-  .sec--hero .hero__sp--iccpi { padding: clamp(8px, 1.2svh, 13px) clamp(14px, 1.4vw, 22px) clamp(10px, 1.5svh, 15px); }
-  .sec--hero .hero__logo { height: clamp(105px, 17.5svh, 200px); }
-  .sec--hero .hero__title { align-items: flex-start; margin-top: auto; }
+  .sec--hero .hero__sp--iccpi { padding: 8px 16px 10px; gap: 8px; }
+  .sec--hero .hero__logo { height: clamp(76px, 11svh, 108px); }
+  .sec--hero .hero__title { align-items: flex-start; }
   .sec--hero .hero__mark { font-size: min(11.5vw, 17svh, 15rem); }
-  .sec--hero .hero__sub { font-size: min(2.6vw, 4.6svh, 2.6rem); }
+  .sec--hero .hero__sub { font-size: min(2.3vw, 4.6svh, 2.05rem); }
   .sec--hero .hero__pillars { justify-content: flex-start; margin-top: clamp(12px, 2svh, 22px); }
   .sec--hero .hero__tag {
     flex-direction: row; flex-wrap: wrap; column-gap: 0.5em;
@@ -220,10 +224,6 @@
       radial-gradient(70% 70% at 18% 45%, rgba(8, 11, 14, 0.78), transparent 72%),
       linear-gradient(0deg, var(--ink) 0%, rgba(8, 11, 14, 0) 20%);
   }
-}
-
-@media (min-width: 1240px) and (min-aspect-ratio: 1/1) and (min-height: 620px) {
-  .sec--hero .hero__sponsors { grid-template-columns: auto auto; min-width: 0; }
 }
 
 @media (min-width: 2000px) {

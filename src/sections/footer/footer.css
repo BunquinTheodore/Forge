@@ -30,7 +30,7 @@
 
 @media (min-width: 900px) {
   .sec--footer .footer__top { grid-template-columns: minmax(0, 1fr) auto; }
-  .sec--footer .footer__tag { text-align: right; }
+  .sec--footer .footer__tag { text-align: left; }
 }
 
 /* Facts and chapter nav */
@@ -121,3 +121,17 @@
 .sec--footer .footer__fact dd a { color: inherit; text-underline-offset: 4px; }
 .sec--footer .footer__fact dd a[download], .sec--footer .footer__fact dd a[target] { display: inline-block; margin-left: 12px; color: var(--ember-glow); font-size: var(--fs-micro); letter-spacing: var(--track-wide); text-transform: uppercase; }
 .sec--footer .footer__privacy { color: inherit; text-underline-offset: 4px; margin-left: 8px; }
+/* room for the descenders, which the reveal mask would otherwise clip */
+.sec--footer .footer__tag .line { padding-bottom: 0.2em; margin-bottom: -0.14em; }
+/* facts as one ruled row, chapters as one row under them, both spanning the full width */
+@media (min-width: 900px) {
+  .sec--footer .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sec--footer .footer__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .sec--footer .footer__fact:nth-child(2) { border-top: 1px solid var(--line); }
+  .sec--footer .footer__list { display: flex; flex-wrap: wrap; justify-content: space-between; }
+}
+@media (min-width: 1200px) {
+  .sec--footer .footer__facts { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 32px; border-block: 1px solid var(--line); }
+  .sec--footer .footer__fact { grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 20px 0; }
+  .sec--footer .footer__fact, .sec--footer .footer__fact:first-child, .sec--footer .footer__fact:nth-child(2) { border: 0; }
+}

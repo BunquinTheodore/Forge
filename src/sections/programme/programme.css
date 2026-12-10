@@ -98,13 +98,8 @@
   .sec--programme .programme__wrap { max-width: 1680px; }
 }
 
-/* Notice, tags, rows with description */
+/* Notice, rows with description */
 .sec--programme .programme__notice { margin-top: 22px; max-width: 60ch; color: var(--steel); font-size: var(--fs-small); line-height: 1.5; }
-.sec--programme .programme__tag {
-  display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-micro); font-weight: 700;
-  letter-spacing: var(--track-wide); text-transform: uppercase; line-height: 1.5; vertical-align: 1px;
-}
-.sec--programme .programme__tag--tbc { border: 1px dashed var(--ember-deep); color: var(--ember-deep); background: rgba(232, 91, 34, 0.08); }
 .sec--programme .programme__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .sec--programme .programme__desc { max-width: 58ch; color: var(--steel); font-size: var(--fs-small); line-height: 1.5; }
 .sec--programme .programme__desc a { color: var(--ember-deep); text-underline-offset: 3px; }
@@ -120,4 +115,7 @@
 .sec--programme .programme__price { padding-left: 12px; border-left: 1px solid rgba(245, 241, 232, 0.35); }
 .sec--programme .btn.programme__ghost { color: var(--ink); text-shadow: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.55)); }
 .sec--programme .btn.programme__ghost:hover { color: var(--cream); background: var(--ink); }
-.sec--programme .programme__legend { margin-top: 28px; max-width: 70ch; color: var(--steel); font-size: var(--fs-small); line-height: 1.6; }
+@media (min-width: 720px) { .sec--programme .programme__title { max-width: none; white-space: nowrap; font-size: min(3.5vw, 3rem); } }
+/* short descriptions kept on one line, wherever the row is wide enough */
+.sec--programme .programme__body--one { align-self: stretch; container-type: inline-size; }
+@container (min-width: 480px) { .sec--programme .programme__desc--one { max-width: none; white-space: nowrap; font-size: min(var(--fs-small), 2.25cqi); } }

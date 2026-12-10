@@ -2,7 +2,7 @@ import { BaseSection } from '../../core/BaseSection.js';
 import { gsap } from '../../core/Scroll.js';
 import { rise, lines, onceVisible } from '../../core/reveal.js';
 
-const CYCLE_MS = 3600;   // time each participant stays lit while the map plays on its own
+const CYCLE_MS = 450;    // time each participant stays lit while the map plays on its own
 const CORE = { x: 50, y: 50 };
 
 /**
@@ -84,15 +84,15 @@ export default class WhySection extends BaseSection {
     const from = { x: Number(node.dataset.x), y: Number(node.dataset.y) };
     const tl = gsap.timeline();
     if (previous) {
-      tl.to([this.lit.get(previous), this.halos.get(previous)], { opacity: 0, duration: 0.5, ease: 'power2.out' }, 0);
+      tl.to([this.lit.get(previous), this.halos.get(previous)], { opacity: 0, duration: 0.1, ease: 'power2.out' }, 0);
     }
     tl.set([line, halo], { strokeDashoffset: 1 }, 0)
-      .to(line, { opacity: 1, duration: 0.15 }, 0)
-      .to(halo, { opacity: 0.18, duration: 0.3 }, 0)
-      .to([line, halo], { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0)
-      .fromTo(this.spark, { attr: { cx: from.x, cy: from.y }, opacity: 1 }, { attr: { cx: CORE.x, cy: CORE.y }, duration: 0.9, ease: 'power2.inOut' }, 0)
-      .to(this.spark, { opacity: 0, duration: 0.2, ease: 'none' }, 0.8)
-      .fromTo(this.pulse, { scale: 1, opacity: 0.7 }, { scale: 2.1, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.85);
+      .to(line, { opacity: 1, duration: 0.05 }, 0)
+      .to(halo, { opacity: 0.18, duration: 0.08 }, 0)
+      .to([line, halo], { strokeDashoffset: 0, duration: 0.18, ease: 'power2.inOut' }, 0)
+      .fromTo(this.spark, { attr: { cx: from.x, cy: from.y }, opacity: 1 }, { attr: { cx: CORE.x, cy: CORE.y }, duration: 0.18, ease: 'power2.inOut' }, 0)
+      .to(this.spark, { opacity: 0, duration: 0.05, ease: 'none' }, 0.16)
+      .fromTo(this.pulse, { scale: 1, opacity: 0.7 }, { scale: 2.1, opacity: 0, duration: 0.25, ease: 'power2.out' }, 0.17);
     this.timeline = tl;
   }
 
