@@ -47,7 +47,7 @@ export default class ChromeSection extends BaseSection {
    */
   #intro() {
     if (this.reducedMotion) return;
-    const bits = this.$$('.chrome__brand, .chrome__iccpi, .chrome__pill, .chrome__actions > *');
+    const bits = this.$$('.chrome__brand, .chrome__iccpi, .chrome__actions > *');
     this.gsap(() => {
       gsap.set(bits, { yPercent: -140, autoAlpha: 0 });
       this.app.on('ready', () => {
