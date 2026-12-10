@@ -142,7 +142,7 @@
 .sec--hero .hero__tag em { font-style: italic; color: var(--ember); font-weight: 500; }
 .sec--hero .hero__tag-line { display: block; }
 .sec--hero .hero__lede { max-width: 46ch; font-size: var(--fs-body); line-height: 1.5; color: var(--bone); text-wrap: balance; }
-.sec--hero .hero__cta-price { padding-left: 12px; border-left: 1px solid rgba(8, 11, 14, 0.35); font-weight: 750; }
+.sec--hero .hero__cta-price { padding-left: 12px; border-left: 1px solid rgba(245, 241, 232, 0.35); font-weight: 750; }
 
 /* Base: event facts */
 .sec--hero .hero__base { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.4svh, 24px); width: 100%; }
@@ -157,7 +157,6 @@
 
 .sec--hero .hero__foot { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.4svh, 24px); width: 100%; }
 .sec--hero .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.sec--hero .hero__cta--ghost { background: rgba(8, 11, 14, 0.4); }
 
 @media (min-width: 560px) {
   .sec--hero .hero__sponsors:has(.hero__sp--main) { grid-template-columns: 1fr 1fr; width: min(100%, 640px); }

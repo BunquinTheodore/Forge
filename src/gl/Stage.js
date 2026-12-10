@@ -5,7 +5,7 @@ import { ScrollTrigger } from '../core/Scroll.js';
 
 const CAMERA_Z = 10;
 const FOV = 35;
-const SLOW_FRAME = 1 / 42;      // frames slower than this count against the governor
+const SLOW_FRAME = 1 / 48;      // frames slower than this count against the governor
 const GOVERNOR_WINDOW = 40;     // consecutive slow frames before downgrading quality
 const PRELOAD_MARGIN = 2.0;     // queue an act when its section is within two viewports
 const WARMUP_MARGIN = 1.0;      // acts awaited by warmup(): global ones and those within one viewport
@@ -49,7 +49,8 @@ export class Stage {
 
     this.renderer = new WebGLRenderer({
       canvas,
-      antialias: this.device.tier === 'high',
+      // Multisampling is costly on integrated GPUs, and dense screens hide the jagged edges without it.
+      antialias: this.device.tier === 'high' && (window.devicePixelRatio || 1) <= 1,
       alpha: false,
       powerPreference: 'high-performance',
       stencil: false,

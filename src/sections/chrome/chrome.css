@@ -104,7 +104,6 @@ html.tier-low .chrome .chrome__ambient { display: block; }
   font-size: var(--fs-micro); font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase;
   transition: background var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
 }
-.chrome .chrome__cta:hover { background: var(--ember-hot); }
 .chrome .chrome__toggle,
 .chrome .chrome__close {
   display: inline-flex; align-items: center; gap: 12px; min-height: 44px; min-width: 44px; padding: 0 4px 0 14px;

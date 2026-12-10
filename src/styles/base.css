@@ -74,15 +74,47 @@ main { position: relative; z-index: var(--z-content); }
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px;
-  border-radius: 999px; border: 1px solid var(--line-ember); color: var(--cream); text-decoration: none;
+  border-radius: 999px; text-decoration: none;
   font-size: var(--fs-small); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase;
-  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur);
 }
-.btn:hover { background: var(--ember); color: var(--ink); border-color: var(--ember); }
-.btn--solid { background: var(--ember); color: var(--ink); border-color: var(--ember); }
-.btn--solid:hover { background: var(--cream); border-color: var(--cream); }
-/* The ember outline would merge with the ember fill: use a two-tone ring instead. */
-.btn--solid:focus-visible { outline-color: transparent; box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--ember-glow); }
+/* Liquid metal glass: every button gets a flowing chrome ring around a tinted glass face. */
+@property --metal-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes metal-flow { to { --metal-angle: 360deg; } }
+html :is(.btn, .chrome .chrome__cta, .sec--join .offer__go) {
+  position: relative; isolation: isolate; border: 0; color: var(--cream);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.07)), rgba(8, 11, 14, 0.82);
+  box-shadow: inset 0 3px 6px -2px rgba(255, 255, 255, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+/* primary actions: ember in the glass */
+html :is(.btn.btn--solid, .chrome .chrome__cta, .sec--join .offer__go) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 48%, rgba(232, 91, 34, 0.3)), rgba(8, 11, 14, 0.94);
+  box-shadow: inset 0 3px 6px -2px rgba(255, 255, 255, 0.5), inset 0 -10px 16px -6px rgba(232, 91, 34, 0.75), 0 10px 24px -12px rgba(0, 0, 0, 0.9);
+}
+html :is(.btn, .chrome .chrome__cta):hover,
+html .sec--join .offer__card:is(:hover, :focus-visible) .offer__go {
+  color: var(--cream);
+  box-shadow: inset 0 3px 6px -2px rgba(255, 255, 255, 0.65), inset 0 -22px 24px -6px rgba(232, 91, 34, 0.95), 0 12px 30px -10px rgba(232, 91, 34, 0.55);
+}
+html :is(.btn, .chrome .chrome__cta):focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+/* the chrome ring, shared with the round icon buttons */
+html :is(.btn, .chrome .chrome__cta, .sec--join .offer__go, .chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon)::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--metal-angle, 0deg), #5f666e, #ffffff 10%, #8d949c 18%, #23282e 28%, #e4e9ee 40%, #ffb08a 48%, #4a5058 60%, #ffffff 70%, #7d848c 80%, #e85b22 90%, #5f666e);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: metal-flow 2.4s linear infinite paused; /* only runs on hover or focus, so idle pages repaint nothing */
+}
+html :is(.btn, .chrome .chrome__cta):hover::before,
+html .sec--join .offer__card:is(:hover, :focus-visible) .offer__go::before,
+html :is(.btn, .chrome .chrome__cta, .chrome__toggle, .chrome__close, .footer__totop):is(:hover, :focus-visible) :is(.chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon)::before,
+html :is(.btn, .chrome .chrome__cta):focus-visible::before { animation-play-state: running; }
+html :is(.chrome .chrome__toggle-icon, .chrome .chrome__close-icon, .sec--footer .footer__totop-icon) { position: relative; border-color: transparent; }
+html .btn:disabled::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html :is(.btn, .chrome .chrome__cta, .sec--join .offer__go, .chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon)::before { animation: none; }
+}
 
 /* Text reveal helper: <span class="line"><span>text</span></span> */
 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }

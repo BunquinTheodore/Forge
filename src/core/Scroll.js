@@ -18,7 +18,7 @@ export class Scroll {
     this.#listeners = new Set();
 
     if (!device.reducedMotion) {
-      this.lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
+      this.lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
       this.lenis.on('scroll', (l) => this.#onScroll(l.scroll, l.velocity, l.progress));
       gsap.ticker.add((time) => this.lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);

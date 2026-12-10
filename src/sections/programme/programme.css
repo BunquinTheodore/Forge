@@ -117,7 +117,7 @@
 .sec--programme .programme__foot { margin-top: clamp(56px, 8vw, 112px); }
 .sec--programme .programme__aim { font-family: var(--font-serif); font-size: clamp(1.4rem, 1rem + 1.8vw, 2.7rem); line-height: 1.2; max-width: 24ch; }
 .sec--programme .programme__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.sec--programme .programme__price { padding-left: 12px; border-left: 1px solid rgba(8, 11, 14, 0.35); }
-.sec--programme .programme__ghost { color: var(--ink); border-color: rgba(8, 11, 14, 0.4); }
-.sec--programme .programme__ghost:hover { color: var(--cream); background: var(--ink); border-color: var(--ink); }
+.sec--programme .programme__price { padding-left: 12px; border-left: 1px solid rgba(245, 241, 232, 0.35); }
+.sec--programme .btn.programme__ghost { color: var(--ink); text-shadow: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.55)); }
+.sec--programme .btn.programme__ghost:hover { color: var(--cream); background: var(--ink); }
 .sec--programme .programme__legend { margin-top: 28px; max-width: 70ch; color: var(--steel); font-size: var(--fs-small); line-height: 1.6; }

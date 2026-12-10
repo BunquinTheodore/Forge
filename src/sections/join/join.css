@@ -32,12 +32,9 @@
 .sec--join .offer__unit { color: var(--fog); font-size: var(--fs-small); line-height: 1.5; max-width: 34ch; }
 .sec--join .offer__go {
   margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
-  min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ember); color: var(--ink);
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
   font-size: var(--fs-small); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase;
-  transition: background var(--dur) var(--ease-out);
 }
-.sec--join .offer__card:hover .offer__go,
-.sec--join .offer__card:focus-visible .offer__go { background: var(--cream); }
 
 .sec--join .join__aside { margin-top: clamp(28px, 4vw, 48px); display: grid; gap: 14px; }
 .sec--join .join__contact,
