@@ -120,12 +120,12 @@ html.tier-low .chrome .chrome__ambient { display: block; }
   position: absolute; left: 12px; right: 12px; height: 1.5px; background: currentColor; top: 50%;
   transition: transform 0.5s var(--ease-out);
 }
-.chrome .chrome__toggle-icon i:first-child { transform: translateY(-3px); }
-.chrome .chrome__toggle-icon i:last-child { transform: translateY(3px) scaleX(0.6); transform-origin: right; }
+.chrome .chrome__toggle-icon i:first-of-type { transform: translateY(-3px); }
+.chrome .chrome__toggle-icon i:last-of-type { transform: translateY(3px) scaleX(0.6); transform-origin: right; }
 .chrome .chrome__toggle:hover .chrome__toggle-icon { border-color: var(--ember); }
-.chrome .chrome__toggle:hover .chrome__toggle-icon i:last-child { transform: translateY(3px); }
-.chrome .chrome__close-icon i:first-child { transform: rotate(45deg); }
-.chrome .chrome__close-icon i:last-child { transform: rotate(-45deg); }
+.chrome .chrome__toggle:hover .chrome__toggle-icon i:last-of-type { transform: translateY(3px); }
+.chrome .chrome__close-icon i:first-of-type { transform: rotate(45deg); }
+.chrome .chrome__close-icon i:last-of-type { transform: rotate(-45deg); }
 .chrome .chrome__close:hover .chrome__close-icon { border-color: var(--ember); background: rgba(232, 91, 34, 0.12); }
 .chrome .chrome__toggle-text { display: none; }
 

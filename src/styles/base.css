@@ -112,6 +112,10 @@ html :is(.btn, .chrome .chrome__cta, .chrome__toggle, .chrome__close, .footer__t
 html :is(.btn, .chrome .chrome__cta):focus-visible::before { animation-play-state: running; }
 html :is(.chrome .chrome__toggle-icon, .chrome .chrome__close-icon, .sec--footer .footer__totop-icon) { position: relative; border-color: transparent; }
 html .btn:disabled::before { animation: none; }
+/* flowing liquid rim (core/LiquidMetal.js); it replaces the CSS ring once WebGL is running */
+.liquid-rim { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; border-radius: inherit; pointer-events: none; }
+:is(.chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon) { isolation: isolate; }
+html.has-liquid :is(.btn, .chrome .chrome__cta, .sec--join .offer__go, .chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon)::before { content: none; }
 @media (prefers-reduced-motion: reduce) {
   html :is(.btn, .chrome .chrome__cta, .sec--join .offer__go, .chrome__toggle-icon, .chrome__close-icon, .footer__totop-icon)::before { animation: none; }
 }

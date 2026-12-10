@@ -20,4 +20,7 @@ if (!location.hash) window.scrollTo(0, 0);
 const app = new App();
 app.start();
 
+// Decoration only: load it once the page has had time to settle.
+setTimeout(() => import('./core/LiquidMetal.js').then((m) => m.liquidMetal(app.device)), 1200);
+
 if (import.meta.env.DEV) window.__forge = app;
