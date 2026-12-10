@@ -23,14 +23,13 @@
 .sec--join .offer__card > :not(.offer__heat) { position: relative; z-index: 1; }
 
 .sec--join .offer__k { font-size: var(--fs-micro); font-weight: 650; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ember); }
+.sec--join .offer__figure { margin-top: 18px; flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; column-gap: 14px; row-gap: 6px; }
 .sec--join .offer__price {
-  margin-top: clamp(18px, 3vw, 34px); font-family: var(--font-serif); font-size: clamp(2rem, 1rem + 2.4vw, 2.9rem);
+  font-family: var(--font-serif); font-size: clamp(2rem, 1rem + 2.4vw, 2.9rem);
   line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance;
 }
-.sec--join .offer__price--text { font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.1; }
-.sec--join .offer__to { font-family: var(--font-sans); font-size: 0.4em; font-weight: 650; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--fog); margin: 0 0.5em; vertical-align: 0.5em; }
 .sec--join .offer__cur { font-family: var(--font-sans); font-weight: 650; font-size: 0.32em; letter-spacing: var(--track-wide); color: var(--fog); vertical-align: 0.9em; margin-right: 0.3em; }
-.sec--join .offer__unit { margin-top: 12px; flex: 1; color: var(--fog); font-size: var(--fs-small); line-height: 1.5; max-width: 34ch; }
+.sec--join .offer__unit { color: var(--fog); font-size: var(--fs-small); line-height: 1.5; max-width: 34ch; }
 .sec--join .offer__go {
   margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
   min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ember); color: var(--ink);
@@ -56,4 +55,8 @@
 @media (min-width: 860px) {
   .sec--join .join__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
   .sec--join .join__aside { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+}
+@media (min-width: 860px) and (max-width: 1079px) {
+  .sec--join .offer__card { padding-inline: 18px; }
+  .sec--join .offer__go { padding-inline: 14px; letter-spacing: 0.03em; white-space: nowrap; }
 }

@@ -47,7 +47,7 @@ Collected: name, email, mobile, job title, organization, country, business categ
 
 ## 2. Payment (to be decided)
 
-The site collects registrations only. The pass (PHP 5,000 per participant) and booth packages (PHP 15,000, 35,000, 55,000) are **not** charged online yet. The confirmation text says the ICCPI team sends payment details after confirming. Options to decide with ICCPI:
+The site collects registrations only. The pass (PHP 5,000 per participant) and booths (PHP 25,000 each) are **not** charged online yet. The confirmation text says the ICCPI team sends payment details after confirming. Options to decide with ICCPI:
 
 - Bank transfer or invoice sent by the ICCPI team after each registration (no integration needed).
 - A hosted payment link per product (for example PayMongo, Xendit or Stripe Payment Links) shown on the success screen.

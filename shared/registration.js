@@ -93,15 +93,14 @@ export const FORMS = {
   booth: {
     key: 'booth',
     title: 'Exhibition booth',
-    price: 'PHP 15,000 to 55,000',
-    priceNote: 'packages at 15,000, 35,000 and 55,000',
+    price: 'PHP 25,000',
+    priceNote: 'per booth',
     submitLabel: 'Submit booth application',
     received: 'application',
     fields: [
       ...contactFields,
       ...organisationFields,
       { name: 'companyUrl', label: 'Website', type: 'text', required: false, max: 200, autocomplete: 'url', group: 'Your booth' },
-      { name: 'boothPackage', label: 'Booth package', type: 'select', required: true, options: ['PHP 15,000', 'PHP 35,000', 'PHP 55,000'], group: 'Your booth' },
       { name: 'boothDescription', label: 'What will you exhibit?', type: 'textarea', required: true, max: 800, group: 'Your booth' },
       { name: 'boothRequirements', label: 'Special requirements', type: 'textarea', required: false, max: 600, group: 'Your booth' },
       ...closingFields(['Exhibiting']),

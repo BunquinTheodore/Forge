@@ -36,8 +36,8 @@ const FORM_CASES = [
   {
     form: 'booth',
     kind: 'Exhibition booth application',
-    values: { ...contact, boothPackage: 'PHP 35,000', boothDescription: 'Our sensors', interests: ['Exhibiting'] },
-    lines: ['Booth package: PHP 35,000', 'Our sensors', 'Interest in FORGE activities: Exhibiting'],
+    values: { ...contact, boothDescription: 'Our sensors', interests: ['Exhibiting'] },
+    lines: ['Our sensors', 'Interest in FORGE activities: Exhibiting'],
   },
   {
     form: 'workshop',
