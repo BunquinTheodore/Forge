@@ -3,7 +3,7 @@
 Cinematic scroll site for **FORGE PH 2027, The International Cross-Industry Startup Forum** (presented by ICCPI,
 Italian Chamber of Commerce in the Philippines). Piaggio Group sponsorship is kept off the site until Piaggio confirms
 (prepared in docs/main-sponsor-blocks.html).
-27 January 2027, 10:00 AM to 6:00 PM, WhiteSpace, Makati, Philippines.
+Date to be announced, 10:00 AM to 6:00 PM, WhiteSpace, Makati, Philippines.
 
 **Multi-page (2027 update).** Pages are folders with an `index.html` (listed in `PAGES` in `vite.config.js`):
 home (`/`: hero, why, journey, startup, join), `/programme/`, `/how-forge-works/`, `/workshop-fd90/`,
@@ -30,7 +30,7 @@ DOC-2026_*.png the dark deck, FORGE_PH_*.png the cream programme).
 - Visual motif: molten forged-metal ribbon with ember sparks + glowing network nodes/lines (poster). Dark, cinematic,
   premium, editorial. Alternate a few cream "paper" sections (programme doc look) for rhythm.
 - Images available: `/img/poster-900.webp`, `/img/poster-1600.webp`, `/img/ribbon-1280.webp`, `/img/iccpi-logo.webp|png`.
-- Link preview (share) image: `/img/og-forge-ph-2027.jpg`, 1200x630, a baseline JPEG under 300 KB. Every page's `og:image` and `twitter:image`, and the Event JSON-LD on the home page, point at it (`ribbon-1280.webp` is no longer the share image). It shows the date, time and venue, so replace it when those change, and give the new file a new name so shared links do not keep showing the cached old card. `npm test` checks that each page's tags match the file.
+- Link preview (share) image: `/img/og-forge-ph-2027-tba.jpg`, 1200x630, a baseline JPEG under 300 KB. Every page's `og:image` and `twitter:image`, point at it (`ribbon-1280.webp` is no longer the share image). It shows the date, time and venue, so replace it when those change, and give the new file a new name so shared links do not keep showing the cached old card. `npm test` checks that each page's tags match the file.
 
 ## Search (SEO)
 - Every indexable page: unique `<title>` (65 characters or fewer) and meta description (70 to 160), canonical and `og:url` on
@@ -113,3 +113,6 @@ Section backgrounds: transparent where the GL act should show through; cream "pa
 Every section needs: (1) a distinctive scroll-driven entrance animation (not the same fade-up everywhere),
 (2) ONE signature interactive element the visitor can play with (hover, drag, click, pointer-reactive),
 (3) a background that reacts to scroll (GL act or CSS/canvas), (4) full responsiveness and a no-GL fallback.
+
+
+While the date is to be announced, the Event JSON-LD, the hero countdown and the calendar file are removed, and `/forge-ph-2027.ics` redirects to `/programme/`. When the date is set, restore them from git history and delete that redirect.

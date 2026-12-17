@@ -4,7 +4,7 @@
  */
 
 export const EVENT = {
-  date: '27 January 2027',
+  date: 'To be announced',
   time: '10:00 AM to 6:00 PM',
   venue: 'WhiteSpace, Makati, Philippines',
 };
@@ -77,8 +77,7 @@ const button = (href, text, background, colour, border) => table(
 );
 
 const buttons = () => row(
-  button(`${SITE}/programme/`, 'View the programme', EMBER, INK, EMBER)
-  + button(`${SITE}/forge-ph-2027.ics`, 'Add to calendar', INK, CREAM, STEEL),
+  button(`${SITE}/programme/`, 'View the programme', EMBER, INK, EMBER),
   'padding:0 28px 24px;',
 );
 
@@ -108,7 +107,7 @@ export function confirmationHtml(input) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1" />'
     + '<meta name="color-scheme" content="dark light" /><title>FORGE PH 2027</title></head>'
     + `<body style="margin:0;padding:0;background-color:${INK_DEEP};">`
-    + `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your reference is ${reference}. ${EVENT.date}, ${EVENT.venue}.</div>`
+    + `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your reference is ${reference}. Date to be announced, ${EVENT.venue}.</div>`
     + table(row(
       `<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->${card}<!--[if mso]></td></tr></table><![endif]-->`,
       'padding:24px 12px;',

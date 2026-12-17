@@ -22,7 +22,7 @@ const visibleText = (html) => html
 test('the email states the registration, reference, date and venue', async () => {
   const { confirmationHtml } = await load();
   const text = visibleText(confirmationHtml(SAMPLE));
-  for (const fact of ['Hello Jane,', 'conference registration', 'FORGE-ABCDEF12', '27 January 2027', '10:00 AM to 6:00 PM', 'WhiteSpace, Makati, Philippines', 'FORGE does not guarantee investment', 'info@iccpi.org.ph', 'f.calabretta@iccpi.org.ph']) {
+  for (const fact of ['Hello Jane,', 'conference registration', 'FORGE-ABCDEF12', 'To be announced', '10:00 AM to 6:00 PM', 'WhiteSpace, Makati, Philippines', 'FORGE does not guarantee investment', 'info@iccpi.org.ph', 'f.calabretta@iccpi.org.ph']) {
     assert.ok(text.includes(fact), `missing "${fact}"`);
   }
 });
@@ -39,11 +39,11 @@ test('it uses the FORGE black and orange and the official ICCPI logo', async () 
   assert.match(html, /<img[^>]+alt="[^"]*Italian Chamber of Commerce[^"]*"/);
 });
 
-test('the buttons lead to the programme and the calendar file', async () => {
+test('the button leads to the programme, with no calendar file while the date is unannounced', async () => {
   const { confirmationHtml } = await load();
   const html = confirmationHtml(SAMPLE);
   assert.ok(html.includes('href="https://www.forgeph.org/programme/"'));
-  assert.ok(html.includes('href="https://www.forgeph.org/forge-ph-2027.ics"'));
+  assert.ok(!html.includes('.ics'));
 });
 
 test('everything it loads or links to belongs to FORGE or ICCPI', async () => {

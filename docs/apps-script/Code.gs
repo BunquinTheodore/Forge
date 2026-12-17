@@ -131,7 +131,7 @@ function sendConfirmation(record) {
     'Thank you. We have received your ' + what + ' for FORGE PH 2027.',
     'Your reference: ' + record.reference,
     '',
-    'When: 27 January 2027, 10:00 AM to 6:00 PM',
+    'When: Date to be announced, 10:00 AM to 6:00 PM',
     'Where: WhiteSpace, Makati, Philippines',
     '',
     'The ICCPI team will write to you with the next steps. If you have a question, reply to this email or write to info@iccpi.org.ph or f.calabretta@iccpi.org.ph.',

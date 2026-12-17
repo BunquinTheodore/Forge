@@ -144,19 +144,14 @@ test('home page names the site for search engines', () => {
   assert.ok(site.alternateName.includes('forgeph.org'), 'the domain should be an alternate name');
 });
 
-test('home page links the event to ICCPI on its own website', () => {
+test('home page links the site to ICCPI, with no event data while the date is unannounced', () => {
   const nodes = jsonLd(page('/'));
   const org = node(nodes, 'Organization');
-  const event = node(nodes, 'Event');
   assert.equal(org?.url, ICCPI_SITE);
   assert.ok(org.sameAs.length >= 1, 'official social profiles are missing');
-  assert.equal(event.organizer['@id'], org['@id'], 'the event organiser should be the ICCPI record');
   assert.equal(node(nodes, 'WebSite').publisher['@id'], org['@id']);
-  assert.equal(event.url, `${SITE}/`);
-  assert.equal(event.startDate, '2027-01-27T10:00:00+08:00');
-  assert.equal(event.endDate, '2027-01-27T18:00:00+08:00');
-  assert.equal(event.offers.price, '5000');
-  assert.equal(event.image, meta(page('/'), 'og:image'), 'the event image should match the link preview image');
+  // Google requires startDate on an Event. Restore the Event node together with the real date.
+  assert.equal(node(nodes, 'Event'), undefined);
 });
 
 for (const path of PATHS.filter((p) => p !== '/')) {

@@ -55,6 +55,10 @@
   background: rgba(8, 11, 14, 0.55);
 }
 .sec--hero .hero__cd-label { font-size: var(--fs-micro); font-weight: 650; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ember); }
+.sec--hero .hero__cd-tba {
+  font-weight: 850; font-stretch: 118%; line-height: 1.1; text-transform: uppercase; color: var(--cream);
+  font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2.1rem); text-wrap: balance;
+}
 .sec--hero .hero__cd-cells { display: flex; align-items: flex-start; gap: clamp(8px, 1.6vw, 18px); }
 .sec--hero .hero__cd-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 3.1ch; }
 .sec--hero .hero__cd-n {

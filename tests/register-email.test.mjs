@@ -262,7 +262,7 @@ for (const { form, values } of FORM_CASES) {
     assert.equal(email.body.from, 'FORGE PH 2027 <registrations@forgeph.org>');
     assert.equal(email.body.reply_to, 'info@iccpi.org.ph');
     assert.equal(email.body.subject, `FORGE PH 2027: we received your ${WHAT[form]} (FORGE-ABCDEF12)`);
-    for (const line of ['Hello Jane,', `We have received your ${WHAT[form]} for FORGE PH 2027.`, 'Your reference: FORGE-ABCDEF12', 'When: 27 January 2027, 10:00 AM to 6:00 PM', 'Where: WhiteSpace, Makati, Philippines', 'https://www.forgeph.org']) {
+    for (const line of ['Hello Jane,', `We have received your ${WHAT[form]} for FORGE PH 2027.`, 'Your reference: FORGE-ABCDEF12', 'When: To be announced, 10:00 AM to 6:00 PM', 'Where: WhiteSpace, Makati, Philippines', 'https://www.forgeph.org']) {
       assert.ok(email.body.text.includes(line), `confirmation is missing "${line}"`);
     }
     assert.equal(email.headers['Idempotency-Key'], 'forge-confirmation/FORGE-ABCDEF12');
